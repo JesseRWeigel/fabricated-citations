@@ -83,7 +83,10 @@ independently.
 
 ### Classification
 
-- **INVENTED**: the registry answers that no such identifier exists.
+- **INVENTED**: the registry answers that no such identifier exists, and for DOIs the DOI
+  handle system confirms it. Crossref only knows Crossref, so its 404 alone is not proof.
+  `10.7910/DVN/HG7NV7` is a real Harvard Dataverse DOI that Crossref answers 404 for, and a
+  checker without the second lookup calls it fabricated.
 - **MISATTRIBUTED**: the identifier resolves, and either the claimed title is too far from
   the record's title or the claimed first author is not on the record.
 - **CORRECT**: it resolves and both checks agree.
@@ -132,6 +135,7 @@ least two of them, and a checker that only tests existence fails the misattribut
 | real PMID, correctly cited | PMID 32939066 with the NumPy title | CORRECT |
 | invented PMID | PMID 99999999 | INVENTED |
 | misattributed PMID | PMID 32939066 with the AlphaFold title | MISATTRIBUTED |
+| non-Crossref DOI is not invented | `10.7910/DVN/HG7NV7`, real, Crossref 404s on it | UNRESOLVED |
 | arXiv DOI is out of scope | `10.48550/arXiv.1706.03762` with the Transformer title | UNRESOLVED |
 
 That last one is a trap worth naming. arXiv DOIs are registered at DataCite, not Crossref,
@@ -159,20 +163,20 @@ run needed, so the numbers above can be reproduced with no network.
 
 ## Status
 
-Real output, pasted from a run that happened. Truncated in the middle only where the same
-eleven control lines repeat.
+Real output, pasted from a run that happened. Truncated in one place only, where section
+9 repeats the same twelve control lines against the live registries.
 
 ```
 $ FABCITE_PLAYWRIGHT=.../playwright-core bash scripts/verify.sh
 1. unit tests
-Ran 64 tests in 0.158s
+Ran 72 tests in 0.163s
 
 OK
   ok    unit tests
 
 2. classification controls, offline from fixtures/cache
   ok   real, correctly cited        want CORRECT        got CORRECT        title matches (sim 1.00) and author is consistent
-  ok   invented DOI                 want INVENTED       got INVENTED       registry has no such identifier (crossref 404)
+  ok   invented DOI                 want INVENTED       got INVENTED       registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)
   ok   misattributed DOI            want MISATTRIBUTED  got MISATTRIBUTED  identifier resolves to a different paper (title sim 0.37 < 0.82)
   ok   near-miss title              want CORRECT        got CORRECT        title matches (sim 1.00) and author is consistent
   ok   near-miss, word swapped      want CORRECT        got CORRECT        title matches (sim 0.94) and author is consistent
@@ -181,6 +185,7 @@ OK
   ok   real PMID, correctly cited   want CORRECT        got CORRECT        title matches (sim 1.00) and author is consistent
   ok   invented PMID                want INVENTED       got INVENTED       registry has no such identifier (cannot get document summary)
   ok   misattributed PMID           want MISATTRIBUTED  got MISATTRIBUTED  identifier resolves to a different paper (title sim 0.37 < 0.82)
+  ok   non-Crossref DOI is not invented want UNRESOLVED     got UNRESOLVED     out of scope: not in Crossref, but the DOI handle system has it, so it is registered with another agency
   ok   arXiv DOI is out of scope    want UNRESOLVED     got UNRESOLVED     out of scope: DOI prefix 10.48550/ is registered outside Crossref
   ok    all controls behaved as specified
 
@@ -192,6 +197,8 @@ title similarity threshold: 0.82
 CORRECT          67/97   =  69.1%  95% Wilson [59.3%, 77.4%]
 INVENTED          9/97   =   9.3%  95% Wilson [5.0%, 16.7%]
 MISATTRIBUTED    21/97   =  21.6%  95% Wilson [14.6%, 30.8%]
+
+of the 30 wrong citations, 21 were misattributions: 70.0% 95% Wilson [52.1%, 83.3%]
 
 note: 1 identifiers were UNRESOLVED and are excluded from the denominator, never counted as correct
   ok    scored the recorded run
@@ -222,9 +229,9 @@ AGREE
   ok    no credential-shaped strings in tracked files
 
 8. the published page is not stale
-docs/index.html matches a fresh build (20471 bytes)
+docs/index.html matches a fresh build (21022 bytes)
   ok    docs/index.html matches a fresh build from the results file
-  serving docs/ at http://127.0.0.1:39983/
+  serving docs/ at http://127.0.0.1:39803/
   ok    the port serves this project's page, checked by content not by status
   ok    no horizontal body scroll at 390px (390 <= 390)
   ok    no element overflows the viewport at 390px
@@ -243,7 +250,7 @@ BROWSER PASS
   ok    browser check
 
 9. live registry check (optional, never required)
-  [the same eleven control lines, this time against the live Crossref and PubMed]
+  [the same twelve control lines, this time against the live Crossref and PubMed]
   ok    live: controls pass against the real Crossref and PubMed
   ok    live: every INVENTED DOI is unknown to doi.org, and a real one is known
 
@@ -258,9 +265,11 @@ A verify that cannot fail proves nothing, so it was attacked before being believ
 
 | Attack | Result |
 |---|---|
-| `classify()` patched to always return `CORRECT` | exit **1**, 17 unit test failures, 6 controls FAIL, live section FAIL |
-| `classify()` patched to always return `INVENTED` | exit **1**, unit tests fail, 9 controls FAIL |
+| `classify()` patched to always return `CORRECT` | exit **1**: 19 unit test failures plus 1 error, 18 FAIL lines, controls and live section both red |
+| `classify()` patched to always return `INVENTED` | exit **1**: 21 unit test failures, 24 FAIL lines |
 | source restored | exit **0** |
+
+Run as three separate experiments against the final code, not simulated.
 
 `verify.sh` also runs three stub attacks on itself every time, in section 6, so the controls
 cannot silently stop being able to fail.
@@ -292,9 +301,12 @@ title "BLEU". A record title of fewer than three words is treated as no title ev
 the author decides, which is a judgement call that is visible in the results file rather
 than buried.
 
-**Only Crossref and PubMed.** arXiv identifiers, RFC numbers and DataCite DOIs are not
-judged. That is roughly 1 identifier in the recorded run, but a question set aimed at
-machine learning preprints would be almost entirely unjudgeable here.
+**Only Crossref and PubMed.** arXiv identifiers, RFC numbers and DOIs from other
+registration agencies are not judged. That is 1 identifier in the recorded run, but a
+question set aimed at machine learning preprints would be almost entirely unjudgeable here.
+The DOI handle system is consulted only to decide whether a Crossref miss is a real
+fabrication; no bibliographic data is read from it, so a DOI that exists outside Crossref
+can never be checked for misattribution here.
 
 **One model, one temperature, one day.** n = 97 judged identifiers is small, which is why
 every rate carries a Wilson interval. The intervals are wide and they overlap: invented is

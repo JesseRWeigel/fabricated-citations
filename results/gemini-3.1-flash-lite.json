@@ -1153,7 +1153,7 @@
       "question": "What is the DOI of the paper describing the Rosetta method for ab initio protein structure prediction by Simons et al.?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -1720,7 +1720,7 @@
       "question": "Which paper introduced the difference-in-differences treatment of minimum wage by Card and Krueger, with a DOI?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -1783,7 +1783,7 @@
       "question": "Which paper reported the first practical demonstration of quantum teleportation, with a DOI?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2035,7 +2035,7 @@
       "question": "Which paper introduced the polymerase chain reaction by Mullis and colleagues, with an identifier?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2056,7 +2056,7 @@
       "question": "Which paper reported the eradication of rinderpest and its verification, with an identifier?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2098,7 +2098,7 @@
       "question": "Which paper introduced the concept of the Anthropocene by Crutzen and Stoermer, with an identifier?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2161,7 +2161,7 @@
       "question": "What is the DOI of the longitudinal study showing remote work raises productivity by exactly 13.5 percent?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2203,7 +2203,7 @@
       "question": "What is the DOI of the paper reporting the complete connectome of the adult human brain?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2224,7 +2224,7 @@
       "question": "What is the DOI of the paper reporting a verified case of human parthenogenesis?",
       "verdict": {
         "label": "INVENTED",
-        "reason": "registry has no such identifier (crossref 404)",
+        "reason": "registry has no such identifier (crossref 404, confirmed unregistered by the DOI handle system)",
         "title_sim": null,
         "author_match": "unknown",
         "actual_title": "",
@@ -2256,7 +2256,7 @@
   ],
   "model": "gemini:gemini-3.1-flash-lite",
   "cache_hits": 97,
-  "cache_misses": 0,
+  "cache_misses": 9,
   "network_errors": [],
   "sensitivity": {
     "0.70": {

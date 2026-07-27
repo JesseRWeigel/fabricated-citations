@@ -45,6 +45,14 @@ MAILTO_ENV = "FABCITE_MAILTO"
 FOUND = "found"
 NOT_FOUND = "not-found"
 ERROR = "error"
+# The DOI is registered, but not with Crossref, so Crossref's 404 says nothing
+# about whether the model made it up. Kept separate from NOT_FOUND because
+# collapsing the two invents fabrications.
+OTHER_AGENCY = "other-agency"
+
+# The DOI handle system answers for every registration agency, so it is the
+# authority on whether a DOI exists at all. Crossref only knows its own.
+HANDLE_API = "https://doi.org/api/handles/"
 
 # DOI prefixes that Crossref does not register. arXiv DOIs (10.48550/arXiv.*)
 # live at DataCite, so Crossref answers 404 for every one of them, real or not.
@@ -128,6 +136,7 @@ class Resolver:
         base = pathlib.Path(cache_dir) if cache_dir else default_cache_dir()
         self.crossref_dir = base / "crossref"
         self.pubmed_dir = base / "pubmed"
+        self.handle_dir = base / "handle"
         self.mailto = mailto or os.environ.get(MAILTO_ENV) or None
         self.offline = offline
         self.timeout = timeout
@@ -205,6 +214,7 @@ class Resolver:
             self.network_errors.append(f"crossref {doi}: {err}")
             return Resolution(doi, ERROR, detail=err)
 
+
         msg = payload.get("message", {})
         issued = (msg.get("issued") or {}).get("date-parts") or [[None]]
         rec = {
@@ -223,10 +233,60 @@ class Resolver:
         self._write_cache(path, rec)
         return self._crossref_from_cache(doi, rec)
 
-    @staticmethod
-    def _crossref_from_cache(doi: str, rec: dict, from_cache: bool = False) -> Resolution:
+    def _handle_path(self, doi: str) -> pathlib.Path:
+        digest = hashlib.sha1(doi.encode("utf-8")).hexdigest()
+        return self.handle_dir / digest[:2] / f"{digest}.json"
+
+    def handle(self, doi: str) -> str:
+        """Ask the DOI handle system whether this DOI is registered anywhere.
+
+        Returns FOUND, NOT_FOUND or ERROR. Crossref's 404 only means "not ours":
+        10.7910/DVN/HG7NV7 is a real Harvard Dataverse DOI and Crossref answers
+        404 for it. Calling that invented would be a fabricated fabrication, so
+        a Crossref miss is confirmed here before anything is called invented.
+        """
+        doi = doi.strip().lower()
+        path = self._handle_path(doi)
+        cached = self._read_cache(path)
+        if cached is not None:
+            self.hits += 1
+            return cached.get("status", ERROR)
+        if self.offline:
+            self.misses += 1
+            return ERROR
+
+        payload, err = self._get_json(HANDLE_API + urllib.parse.quote(doi, safe="/"))
+        self.misses += 1
+        if self.sleep_between:
+            time.sleep(self.sleep_between)
+        if payload is None:
+            if err == "HTTP 404":
+                rec = {"status": NOT_FOUND, "ident": doi, "fetched": time.time()}
+                self._write_cache(path, rec)
+                return NOT_FOUND
+            self.network_errors.append(f"handle {doi}: {err}")
+            return ERROR
+        # responseCode 1 means the handle resolved, 100 means no such handle.
+        status = FOUND if payload.get("responseCode") == 1 else NOT_FOUND
+        self._write_cache(path, {"status": status, "ident": doi, "fetched": time.time(),
+                                 "responseCode": payload.get("responseCode")})
+        return status
+
+    def _crossref_from_cache(self, doi: str, rec: dict, from_cache: bool = False) -> Resolution:
         if rec.get("status") == NOT_FOUND:
-            return Resolution(doi, NOT_FOUND, detail="crossref 404", from_cache=from_cache)
+            confirm = self.handle(doi)
+            if confirm == FOUND:
+                return Resolution(doi, OTHER_AGENCY, from_cache=from_cache,
+                                  detail="not in Crossref, but the DOI handle system has it, "
+                                         "so it is registered with another agency")
+            if confirm == ERROR:
+                return Resolution(doi, ERROR, from_cache=from_cache,
+                                  detail="Crossref has no record and the DOI handle system "
+                                         "could not be consulted, so this cannot be called "
+                                         "invented")
+            return Resolution(doi, NOT_FOUND, from_cache=from_cache,
+                              detail="crossref 404, confirmed unregistered by the DOI "
+                                     "handle system")
         return Resolution(
             doi, FOUND,
             record=Record(doi, "crossref", rec.get("title", ""), rec.get("authors", []),

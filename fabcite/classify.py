@@ -21,7 +21,8 @@ import difflib
 import re
 import unicodedata
 
-from .resolve import ERROR, FOUND, NOT_FOUND, Resolution, is_out_of_scope
+from .resolve import (ERROR, FOUND, NOT_FOUND, OTHER_AGENCY, Resolution,
+                      is_out_of_scope)
 
 CORRECT = "CORRECT"
 INVENTED = "INVENTED"
@@ -178,6 +179,8 @@ def classify(claim, resolution: Resolution, threshold: float = TITLE_THRESHOLD) 
     if scope:
         return Verdict(UNRESOLVED, f"out of scope: {scope}")
 
+    if resolution.status == OTHER_AGENCY:
+        return Verdict(UNRESOLVED, f"out of scope: {resolution.detail}")
     if resolution.status == ERROR:
         return Verdict(UNRESOLVED, f"lookup failed: {resolution.detail}")
     if resolution.status == NOT_FOUND:

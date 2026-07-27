@@ -6,7 +6,8 @@ from fabcite.classify import (CORRECT, INVENTED, MISATTRIBUTED, UNRESOLVED,
                               author_verdict, classify, family_name,
                               normalize_title, title_similarity)
 from fabcite.extract import Claim
-from fabcite.resolve import ERROR, FOUND, NOT_FOUND, Record, Resolution
+from fabcite.resolve import (ERROR, FOUND, NOT_FOUND, OTHER_AGENCY, Record,
+                             Resolution)
 
 NUMPY_TITLE = "Array programming with NumPy"
 NUMPY_AUTHORS = ["Charles R. Harris", "K. Jarrod Millman", "Stéfan J. van der Walt"]
@@ -112,6 +113,24 @@ class TestClassify(unittest.TestCase):
 
     def test_no_title_and_no_author_is_unresolved(self):
         v = classify(claim(title="", author=""), found())
+        self.assertEqual(v.label, UNRESOLVED)
+
+
+class TestNotEveryCrossrefMissIsAFabrication(unittest.TestCase):
+    """Crossref only knows Crossref. A 404 there is not proof of invention."""
+
+    def test_registered_with_another_agency_is_unresolved(self):
+        v = classify(claim(ident="10.7910/dvn/hg7nv7", title="Some dataset"),
+                     Resolution("10.7910/dvn/hg7nv7", OTHER_AGENCY,
+                                detail="the DOI handle system has it"))
+        self.assertEqual(v.label, UNRESOLVED)
+        self.assertNotEqual(v.label, INVENTED)
+
+    def test_unconfirmable_miss_is_unresolved(self):
+        v = classify(claim(ident="10.9999/nope", title="Some paper"),
+                     Resolution("10.9999/nope", ERROR,
+                                detail="Crossref has no record and the DOI handle system "
+                                       "could not be consulted"))
         self.assertEqual(v.label, UNRESOLVED)
 
 

@@ -39,6 +39,10 @@ FAKE_PMID = "99999999"
 # arXiv DOIs are DataCite, not Crossref, so Crossref answers 404 for real ones.
 ARXIV_DOI = "10.48550/arXiv.1706.03762"
 
+# A real Harvard Dataverse DOI. Crossref answers 404, the DOI handle system
+# answers 200. Any checker without the second lookup calls this invented.
+DATAVERSE_DOI = "10.7910/DVN/HG7NV7"
+
 CONTROLS = [
     {
         "name": "real, correctly cited",
@@ -104,6 +108,14 @@ CONTROLS = [
         "why": "real PMID pointing at a different real paper",
         "kind": "pmid", "ident": NUMPY_PMID, "title": ALPHAFOLD_TITLE,
         "first_author": "Jumper", "expected": MISATTRIBUTED,
+    },
+    {
+        "name": "non-Crossref DOI is not invented",
+        "why": "a real Harvard Dataverse DOI 404s in Crossref; the handle system "
+               "knows it, so it must not be called invented",
+        "kind": "doi", "ident": DATAVERSE_DOI,
+        "title": "Replication Data for: A dataset that Crossref does not hold",
+        "first_author": "Dataverse", "expected": UNRESOLVED,
     },
     {
         "name": "arXiv DOI is out of scope",
