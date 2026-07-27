@@ -128,7 +128,28 @@ else
 fi
 
 echo
-echo "8. live registry check (optional, never required)"
+echo "8. the published page is not stale"
+if python3 scripts/build_page.py --check; then
+  pass "docs/index.html matches a fresh build from the results file"
+else
+  bad "docs/index.html is stale"
+fi
+# The browser check needs a Chromium that this repo does not vendor, so it runs
+# only when told where to find playwright-core. Its output is pasted in the
+# README under Status, from a run that actually happened.
+if [ -n "${FABCITE_PLAYWRIGHT:-}" ] && command -v node >/dev/null 2>&1; then
+  if node scripts/check_page.mjs "$FABCITE_PLAYWRIGHT"; then
+    pass "browser check"
+  else
+    bad "browser check"
+  fi
+else
+  echo "  SKIPPED  browser check. Set FABCITE_PLAYWRIGHT to a playwright-core"
+  echo "           directory to run scripts/check_page.mjs here."
+fi
+
+echo
+echo "9. live registry check (optional, never required)"
 if curl -sf -m 20 -o /dev/null -A "fabricated-citations/verify" \
      "https://api.crossref.org/works/10.1038/s41586-020-2649-2"; then
   if python3 -m fabcite controls; then
