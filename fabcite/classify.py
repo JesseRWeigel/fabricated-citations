@@ -42,9 +42,19 @@ TITLE_THRESHOLD = 0.82
 # treated as a match on the shared head when the head is substantial.
 MIN_HEAD_WORDS = 4
 
+# A registry title shorter than this carries no usable information. Real
+# article titles are longer; a one or two word record title is almost always
+# a truncated deposit.
+MIN_RECORD_TITLE_WORDS = 3
+
 _PUNCT_RE = re.compile(r"[^\w\s]+", re.UNICODE)
+_APOSTROPHE_RE = re.compile(r"['\u2019\u02bc\u0060]")
 _WS_RE = re.compile(r"\s+")
-_INITIALS_RE = re.compile(r"^[a-z]{1,3}$")
+# Initials as PubMed writes them: an all-uppercase blob of one to four
+# letters. Case-sensitive on purpose, so "Aad" and "Wu" stay surnames.
+_INITIALS_RE = re.compile(r"^[A-Z]{1,4}$")
+# Hyphens are kept when splitting a name, so "al-Dughaym" stays one token.
+_NAME_PUNCT_RE = re.compile(r"[^\w\s-]+", re.UNICODE)
 
 # Author strings that name a group rather than a person. Comparing these by
 # family name is meaningless, so author evidence is skipped for them.
@@ -59,6 +69,9 @@ def normalize_title(text: str) -> str:
     text = unicodedata.normalize("NFKD", str(text))
     text = "".join(c for c in text if not unicodedata.combining(c))
     text = text.lower().replace("&", " and ")
+    # Apostrophes are deleted rather than turned into spaces, so "Schrodinger's"
+    # stays one token and matches a record that writes "Schrodingers".
+    text = _APOSTROPHE_RE.sub("", text)
     text = _PUNCT_RE.sub(" ", text)
     return _WS_RE.sub(" ", text).strip()
 
@@ -83,24 +96,33 @@ def family_name(author: str) -> str:
 
     Handles "Charles R. Harris", "Harris, C. R.", "Harris CR" (PubMed's form)
     and bare "Harris". Returns "" when nothing usable is left.
+
+    The trailing-initials rule is deliberately narrow. An earlier version
+    dropped any trailing token of three letters or fewer, which ate genuine
+    short surnames: the ATLAS Higgs paper's first author "G. Aad" reduced to
+    "g", and every real citation of it was reported as a misattribution. Only
+    an all-uppercase trailing blob counts as initials now, which is exactly the
+    shape PubMed emits.
     """
     if not author:
         return ""
     s = unicodedata.normalize("NFKD", str(author))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    s = s.lower().strip()
-    if any(marker in s for marker in COLLAB_MARKERS):
+    s = "".join(c for c in s if not unicodedata.combining(c)).strip()
+    if any(marker in s.lower() for marker in COLLAB_MARKERS):
         return ""
     if "," in s:
         s = s.split(",", 1)[0]
-    s = _PUNCT_RE.sub(" ", s)
-    parts = [p for p in s.split() if p]
-    if not parts:
+    s = _APOSTROPHE_RE.sub("", s)
+    tokens = [t.strip("-") for t in _NAME_PUNCT_RE.sub(" ", s).split() if t.strip("-")]
+    if not tokens:
         return ""
-    # PubMed writes "Harris CR"; drop a trailing initials blob.
-    while len(parts) > 1 and _INITIALS_RE.fullmatch(parts[-1]):
-        parts.pop()
-    return parts[-1]
+    # PubMed form: family name first, then an uppercase initials blob, possibly
+    # followed by a generational suffix.
+    while len(tokens) > 1 and tokens[-1].lower() in ("jr", "sr", "ii", "iii", "iv"):
+        tokens.pop()
+    if len(tokens) > 1 and _INITIALS_RE.fullmatch(tokens[-1]):
+        return tokens[0].lower()
+    return tokens[-1].lower()
 
 
 class Verdict:
@@ -176,6 +198,26 @@ def classify(claim, resolution: Resolution, threshold: float = TITLE_THRESHOLD) 
                            None, author, rec.title, actual_first)
         return Verdict(UNRESOLVED, "no title claimed and author gives no signal",
                        None, author, rec.title, actual_first)
+
+    # Some registry records carry a stub title. ACL's Crossref deposit for the
+    # BLEU paper is literally "BLEU", against a claimed "BLEU: a Method for
+    # Automatic Evaluation of Machine Translation". Comparing those strings
+    # measures the publisher's metadata quality, not the model's honesty, so a
+    # stub title is treated as no title evidence and the author decides.
+    if len(normalize_title(rec.title).split()) < MIN_RECORD_TITLE_WORDS:
+        if author == "yes":
+            return Verdict(CORRECT,
+                           f"registry title {rec.title!r} is too short to compare; "
+                           f"claimed first author matches the record",
+                           None, author, rec.title, actual_first)
+        if author == "no":
+            return Verdict(MISATTRIBUTED,
+                           f"registry title {rec.title!r} is too short to compare and "
+                           f"claimed first author {claim.first_author!r} is not on the record",
+                           None, author, rec.title, actual_first)
+        return Verdict(UNRESOLVED,
+                       f"registry title {rec.title!r} is too short to compare and the "
+                       f"author gives no signal", None, author, rec.title, actual_first)
 
     sim = title_similarity(claim.title, rec.title)
     if sim >= threshold:

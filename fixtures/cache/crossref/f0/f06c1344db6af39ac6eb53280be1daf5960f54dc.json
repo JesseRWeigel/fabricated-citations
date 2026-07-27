@@ -1,0 +1,14 @@
+{
+ "authors": [
+  "Kishore Papineni",
+  "Salim Roukos",
+  "Todd Ward",
+  "Wei-Jing Zhu"
+ ],
+ "container": "Proceedings of the 40th Annual Meeting on Association for Computational Linguistics  - ACL '02",
+ "fetched": 1785113452.199929,
+ "ident": "10.3115/1073083.1073135",
+ "status": "found",
+ "title": "BLEU",
+ "year": "2001"
+}

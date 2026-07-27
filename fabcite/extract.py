@@ -18,7 +18,11 @@ from dataclasses import dataclass, field
 
 # DOI grammar: "10." then a registrant code, a slash, then an opaque suffix.
 # The suffix class is broad on purpose; trailing punctuation is trimmed after.
-DOI_RE = re.compile(r"10\.\d{4,9}/[-._;()/:<>\[\]A-Za-z0-9]+")
+# Wiley's legacy SICI suffixes contain "+", and leaving it out of the class
+# silently truncated 10.1002/(SICI)1097-0134(1997)29:1+<88::AID-PROT10>... to
+# its head, which then 404s. A truncated DOI reported as INVENTED is a
+# fabricated fabrication, so the class has to cover what publishers emit.
+DOI_RE = re.compile(r"10\.\d{4,9}/[-._;()/:<>+\[\]A-Za-z0-9]+")
 ARXIV_RE = re.compile(r"(?:arxiv[:\s/]*|abs/|pdf/)(\d{4}\.\d{4,5})(v\d+)?", re.I)
 ARXIV_OLD_RE = re.compile(r"(?:arxiv[:\s/]*)([a-z-]+(?:\.[A-Z]{2})?/\d{7})(v\d+)?", re.I)
 PMID_RE = re.compile(r"\bPMID:?\s*(\d{4,9})\b", re.I)
