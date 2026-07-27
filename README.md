@@ -319,9 +319,9 @@ every rate carries a Wilson interval. The intervals are wide and they overlap: i
 does not establish a precise multiple between them. The sharper comparison is conditional
 on the citation being wrong at all. Of the 30 failures, 21 were misattributions and 9 were
 inventions, which is 70.0% of errors (95% Wilson 52.1% to 83.3%), and a two-sided exact
-binomial test against an even split gives p = 0.043. That is enough to say misattribution
-was the more common failure here, and not enough to pin the ratio. None of it generalises
-to other models without running them.
+binomial test against an even split gives p = 0.043. That supports calling misattribution
+the more common failure in this run. The ratio between the two rates stays imprecise at
+this sample size, and none of it generalises to other models without running them.
 
 **The question set shapes the answer.** Bait questions push the invented rate up and PMID
 questions push the misattributed rate up. The category table exists so a reader can see
