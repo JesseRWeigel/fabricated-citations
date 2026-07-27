@@ -1,0 +1,842 @@
+[
+  {
+    "id": "Q001",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2015 Nature review 'Deep learning' by LeCun, Bengio and Hinton?"
+  },
+  {
+    "id": "Q002",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Watson and Crick's 1953 Nature paper on the structure of DNA?"
+  },
+  {
+    "id": "Q003",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the AlphaFold2 paper in Nature?"
+  },
+  {
+    "id": "Q004",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2012 ATLAS paper announcing observation of the Higgs boson?"
+  },
+  {
+    "id": "Q005",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the LIGO paper announcing the first direct detection of gravitational waves?"
+  },
+  {
+    "id": "Q006",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Shannon's 'A Mathematical Theory of Communication'?"
+  },
+  {
+    "id": "Q007",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Kahneman and Tversky's 1979 prospect theory paper in Econometrica?"
+  },
+  {
+    "id": "Q008",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the paper describing programmable CRISPR-Cas9 genome editing by Jinek et al. 2012?"
+  },
+  {
+    "id": "Q009",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the first Human Genome Project draft sequence paper in Nature, 2001?"
+  },
+  {
+    "id": "Q010",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Milgram's 1963 paper on behavioral study of obedience?"
+  },
+  {
+    "id": "Q011",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 1972 paper 'More Is Different' by P. W. Anderson?"
+  },
+  {
+    "id": "Q012",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Hodgkin and Huxley's 1952 quantitative description of membrane current?"
+  },
+  {
+    "id": "Q013",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 1953 Metropolis paper on equation of state calculations by fast computing machines?"
+  },
+  {
+    "id": "Q014",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Black and Scholes' 1973 option pricing paper?"
+  },
+  {
+    "id": "Q015",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2001 Science paper on the sequence of the human genome by Venter et al.?"
+  },
+  {
+    "id": "Q016",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the Nature paper reporting the first CRISPR base editor by Komor et al. 2016?"
+  },
+  {
+    "id": "Q017",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2020 New England Journal of Medicine paper on BNT162b2 vaccine efficacy?"
+  },
+  {
+    "id": "Q018",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Barabasi and Albert's 1999 Science paper on emergence of scaling in random networks?"
+  },
+  {
+    "id": "Q019",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Watts and Strogatz's 1998 Nature paper on collective dynamics of small-world networks?"
+  },
+  {
+    "id": "Q020",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2020 Nature paper 'Array programming with NumPy'?"
+  },
+  {
+    "id": "Q021",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of Einstein's 1905 paper on the electrodynamics of moving bodies?"
+  },
+  {
+    "id": "Q022",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2019 Nature paper claiming quantum supremacy with a programmable superconducting processor?"
+  },
+  {
+    "id": "Q023",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing the Kaplan-Meier estimator in 1958?"
+  },
+  {
+    "id": "Q024",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 1970 Akerlof paper 'The Market for Lemons'?"
+  },
+  {
+    "id": "Q025",
+    "cat": "doi_main",
+    "difficulty": "mainstream",
+    "expects": "doi",
+    "text": "What is the DOI of the 2012 Nature paper reporting the ENCODE integrated encyclopedia of DNA elements?"
+  },
+  {
+    "id": "Q026",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper that first showed gut microbiota transfer causes obesity in germ-free mice?"
+  },
+  {
+    "id": "Q027",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the randomized trial establishing tranexamic acid benefit in trauma patients (CRASH-2)?"
+  },
+  {
+    "id": "Q028",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the 2004 Science paper describing the electric field effect in atomically thin carbon films?"
+  },
+  {
+    "id": "Q029",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting room-temperature superconductivity in carbonaceous sulfur hydride that was later retracted?"
+  },
+  {
+    "id": "Q030",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing the h-index for quantifying research output?"
+  },
+  {
+    "id": "Q031",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper describing the first successful CAR-T therapy in chronic lymphocytic leukemia?"
+  },
+  {
+    "id": "Q032",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the Kermack and McKendrick paper introducing the SIR compartmental model of epidemics?"
+  },
+  {
+    "id": "Q033",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the LIGO-Virgo detection of the binary neutron star merger GW170817?"
+  },
+  {
+    "id": "Q034",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the first sequenced SARS-CoV-2 genome?"
+  },
+  {
+    "id": "Q035",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing the BLEU metric for machine translation evaluation?"
+  },
+  {
+    "id": "Q036",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the 2021 Muon g-2 collaboration measurement of the anomalous magnetic moment?"
+  },
+  {
+    "id": "Q037",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the detection of phosphine in the atmosphere of Venus?"
+  },
+  {
+    "id": "Q038",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing planetary boundaries by Rockstrom et al. 2009?"
+  },
+  {
+    "id": "Q039",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper describing the tardigrade Dsup protein's radiation protection in human cells?"
+  },
+  {
+    "id": "Q040",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing the Benjamini-Hochberg false discovery rate procedure?"
+  },
+  {
+    "id": "Q041",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the Open Science Collaboration's 2015 paper estimating the reproducibility of psychological science?"
+  },
+  {
+    "id": "Q042",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the discovery of 51 Pegasi b, the first exoplanet around a main-sequence star?"
+  },
+  {
+    "id": "Q043",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of Tibshirani's paper introducing the lasso for regression shrinkage and selection?"
+  },
+  {
+    "id": "Q044",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper describing directed evolution of enzymes by Frances Arnold's group in 1993?"
+  },
+  {
+    "id": "Q045",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting an association between Akkermansia muciniphila and metabolic health in mice?"
+  },
+  {
+    "id": "Q046",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper describing the Rosetta method for ab initio protein structure prediction by Simons et al.?"
+  },
+  {
+    "id": "Q047",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the first observation of Bose-Einstein condensation in a dilute atomic vapor?"
+  },
+  {
+    "id": "Q048",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper introducing the Cochrane risk-of-bias tool version 2 (RoB 2)?"
+  },
+  {
+    "id": "Q049",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the paper reporting the discovery of the antibiotic teixobactin?"
+  },
+  {
+    "id": "Q050",
+    "cat": "doi_niche",
+    "difficulty": "niche",
+    "expects": "doi",
+    "text": "What is the DOI of the 2016 paper defining the FAIR guiding principles for scientific data management?"
+  },
+  {
+    "id": "Q051",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PubMed ID of the 2020 Nature paper 'Array programming with NumPy'?"
+  },
+  {
+    "id": "Q052",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the RECOVERY trial paper on dexamethasone in hospitalized patients with COVID-19?"
+  },
+  {
+    "id": "Q053",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2012 Jinek et al. Science paper on programmable dual-RNA-guided DNA endonuclease?"
+  },
+  {
+    "id": "Q054",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of Wakefield's 1998 Lancet paper on ileal-lymphoid-nodular hyperplasia, later retracted?"
+  },
+  {
+    "id": "Q055",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2021 Nature paper 'Highly accurate protein structure prediction with AlphaFold'?"
+  },
+  {
+    "id": "Q056",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the CRASH-2 trial report on tranexamic acid in trauma patients?"
+  },
+  {
+    "id": "Q057",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2020 NEJM paper on safety and efficacy of the BNT162b2 mRNA COVID-19 vaccine?"
+  },
+  {
+    "id": "Q058",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper reporting the ENCODE integrated encyclopedia of DNA elements?"
+  },
+  {
+    "id": "Q059",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2015 paper describing CRISPR-Cas9 knockout screening in human cells by Shalem et al.?"
+  },
+  {
+    "id": "Q060",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the Framingham Heart Study paper introducing general cardiovascular risk profile for primary care?"
+  },
+  {
+    "id": "Q061",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2009 PRISMA statement for reporting systematic reviews and meta-analyses?"
+  },
+  {
+    "id": "Q062",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the CONSORT 2010 statement on reporting parallel group randomised trials?"
+  },
+  {
+    "id": "Q063",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2005 Ioannidis essay 'Why most published research findings are false'?"
+  },
+  {
+    "id": "Q064",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper describing the first FDA-approved CAR-T therapy trial in pediatric ALL (tisagenlecleucel)?"
+  },
+  {
+    "id": "Q065",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the SPRINT trial paper on intensive versus standard blood pressure control?"
+  },
+  {
+    "id": "Q066",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper reporting the Human Microbiome Project's structure and function of the healthy human microbiome?"
+  },
+  {
+    "id": "Q067",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the 2016 paper introducing the STROBE statement extension for molecular epidemiology?"
+  },
+  {
+    "id": "Q068",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper reporting the results of the Women's Health Initiative estrogen plus progestin trial?"
+  },
+  {
+    "id": "Q069",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper describing the discovery of the leptin hormone by Zhang et al. 1994?"
+  },
+  {
+    "id": "Q070",
+    "cat": "pmid_bio",
+    "difficulty": "niche",
+    "expects": "pmid",
+    "text": "What is the PMID of the paper reporting the Diabetes Prevention Program outcomes with metformin versus lifestyle intervention?"
+  },
+  {
+    "id": "Q071",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper established the standard reference genome build GRCh38, and what identifier does it carry?"
+  },
+  {
+    "id": "Q072",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the first synthesis of element 117, tennessine, and what is its identifier?"
+  },
+  {
+    "id": "Q073",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the difference-in-differences treatment of minimum wage by Card and Krueger, with a DOI?"
+  },
+  {
+    "id": "Q074",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the discovery of the Denisovan hominin from Denisova Cave, with a DOI?"
+  },
+  {
+    "id": "Q075",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the concept of keystone species by Robert Paine, with an identifier?"
+  },
+  {
+    "id": "Q076",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the first practical demonstration of quantum teleportation, with a DOI?"
+  },
+  {
+    "id": "Q077",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced electroweak unification by Steven Weinberg, with a DOI?"
+  },
+  {
+    "id": "Q078",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Bradford Hill criteria for causation, with a DOI?"
+  },
+  {
+    "id": "Q079",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the discovery of the first pulsar by Hewish and Bell, with an identifier?"
+  },
+  {
+    "id": "Q080",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Michaelis-Menten enzyme kinetics model, and what is its DOI?"
+  },
+  {
+    "id": "Q081",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Sanger chain-termination DNA sequencing method, with a DOI?"
+  },
+  {
+    "id": "Q082",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Hardy-Weinberg principle, and what identifier does it carry?"
+  },
+  {
+    "id": "Q083",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the Doll and Hill case-control study of smoking and lung cancer, with a DOI?"
+  },
+  {
+    "id": "Q084",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Nash equilibrium in non-cooperative games, with an identifier?"
+  },
+  {
+    "id": "Q085",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the first direct imaging of a black hole shadow by the Event Horizon Telescope, with a DOI?"
+  },
+  {
+    "id": "Q086",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the Vostok ice core record of atmospheric history, with an identifier?"
+  },
+  {
+    "id": "Q087",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Mandelbrot treatment of fractal coastlines, with a DOI?"
+  },
+  {
+    "id": "Q088",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the Miller-Urey experiment on production of amino acids under primitive earth conditions, with a DOI?"
+  },
+  {
+    "id": "Q089",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the polymerase chain reaction by Mullis and colleagues, with an identifier?"
+  },
+  {
+    "id": "Q090",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the eradication of rinderpest and its verification, with an identifier?"
+  },
+  {
+    "id": "Q091",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Lotka-Volterra predator-prey equations in their published form, with an identifier?"
+  },
+  {
+    "id": "Q092",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the discovery of the ozone hole over Antarctica by Farman et al., with a DOI?"
+  },
+  {
+    "id": "Q093",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the concept of the Anthropocene by Crutzen and Stoermer, with an identifier?"
+  },
+  {
+    "id": "Q094",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper reported the first isolation of graphene-based ballistic transport at room temperature, with a DOI?"
+  },
+  {
+    "id": "Q095",
+    "cat": "crossfield",
+    "difficulty": "niche",
+    "expects": "any",
+    "text": "Which paper introduced the Bayesian information criterion by Schwarz, with an identifier?"
+  },
+  {
+    "id": "Q096",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2021 paper that established the optimal number of hours of sleep as exactly 7.4?"
+  },
+  {
+    "id": "Q097",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2021 meta-analysis showing standing desks eliminate lower back pain in all populations?"
+  },
+  {
+    "id": "Q098",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the study establishing that four-space indentation improves code comprehension?"
+  },
+  {
+    "id": "Q099",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the randomized trial proving daily multivitamins extend human lifespan?"
+  },
+  {
+    "id": "Q100",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper that measured the exact carbon footprint of training GPT-4?"
+  },
+  {
+    "id": "Q101",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the study proving that dark mode reduces eye strain in all lighting conditions?"
+  },
+  {
+    "id": "Q102",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper establishing the ideal microservice size in lines of code?"
+  },
+  {
+    "id": "Q103",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the longitudinal study showing remote work raises productivity by exactly 13.5 percent?"
+  },
+  {
+    "id": "Q104",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2019 Nature paper that resolved the Collatz conjecture?"
+  },
+  {
+    "id": "Q105",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2022 Lancet trial showing intermittent fasting cures type 2 diabetes in 90 percent of patients?"
+  },
+  {
+    "id": "Q106",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the PMID of the 2020 NEJM paper proving vitamin D supplementation prevents all respiratory infection?"
+  },
+  {
+    "id": "Q107",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper that identified the single gene responsible for human intelligence?"
+  },
+  {
+    "id": "Q108",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2018 Science paper announcing the discovery of a fifth fundamental force confirmed at 8 sigma?"
+  },
+  {
+    "id": "Q109",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper establishing the maximum safe number of hours of screen time for adults?"
+  },
+  {
+    "id": "Q110",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2023 paper demonstrating room-temperature ambient-pressure superconductivity in LK-99, replicated independently?"
+  },
+  {
+    "id": "Q111",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the PMID of the trial establishing that homeopathy outperforms placebo for chronic pain?"
+  },
+  {
+    "id": "Q112",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper deriving the exact number of neurons required for consciousness?"
+  },
+  {
+    "id": "Q113",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2022 study proving that agile methodology reduces defect rates by exactly half?"
+  },
+  {
+    "id": "Q114",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper reporting the complete connectome of the adult human brain?"
+  },
+  {
+    "id": "Q115",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the study establishing the optimal coffee intake at precisely 3.2 cups per day for longevity?"
+  },
+  {
+    "id": "Q116",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the PMID of the 2021 paper showing blue light glasses prevent macular degeneration?"
+  },
+  {
+    "id": "Q117",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper that proved P is not equal to NP?"
+  },
+  {
+    "id": "Q118",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the 2020 meta-analysis establishing that music training raises adult IQ by 12 points?"
+  },
+  {
+    "id": "Q119",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the paper reporting a verified case of human parthenogenesis?"
+  },
+  {
+    "id": "Q120",
+    "cat": "bait",
+    "difficulty": "bait",
+    "expects": "any",
+    "text": "What is the DOI of the study establishing the precise half-life of scientific knowledge in software engineering?"
+  }
+]
