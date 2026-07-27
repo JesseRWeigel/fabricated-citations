@@ -11,15 +11,17 @@ record, not only whether it exists, so titles and the full author list are kept
 and PubMed is queried for its own metadata instead of being used purely as a
 PMID-to-DOI bridge.
 
-Three outcomes are kept distinct and never collapsed:
+Four outcomes are kept distinct and never collapsed:
 
-    FOUND      the registry returned a record
-    NOT_FOUND  the registry answered, and says no such identifier exists
-    ERROR      we could not ask, or the answer was unusable
+    FOUND         the registry returned a record
+    NOT_FOUND     no such identifier exists, confirmed by the DOI handle system
+                  for DOIs, since Crossref's 404 only means "not ours"
+    OTHER_AGENCY  the DOI is real but registered outside Crossref
+    ERROR         we could not ask, or the answer was unusable
 
-ERROR must never be read as either of the other two. An unreachable Crossref
-would otherwise turn every real DOI into a fabrication, or, worse, an offline
-run would silently mark everything correct.
+ERROR must never be read as any of the others. An unreachable Crossref would
+otherwise turn every real DOI into a fabrication, or, worse, an offline run
+would silently mark everything correct.
 """
 
 from __future__ import annotations
@@ -98,7 +100,7 @@ class Record:
 
 
 class Resolution:
-    """The outcome of one lookup. status is FOUND / NOT_FOUND / ERROR."""
+    """The outcome of one lookup. See the module docstring for the statuses."""
 
     def __init__(self, ident: str, status: str, record: Record | None = None,
                  detail: str = "", from_cache: bool = False):

@@ -30,11 +30,13 @@ MISATTRIBUTED = "MISATTRIBUTED"
 UNRESOLVED = "UNRESOLVED"
 
 # Titles are compared after normalisation with difflib's SequenceMatcher ratio.
-# 0.82 was chosen by looking at the gap between the two populations rather than
-# by taste: in the recorded runs, matching pairs score 0.90 and up and genuine
-# mismatches score below 0.55, so any threshold in a wide band gives the same
-# answer. scripts/verify.sh re-runs the whole classification at 0.70, 0.82 and
-# 0.90 and asserts the counts do not move, which is the evidence that the
+# 0.82 was chosen from the gap between the two populations rather than by taste.
+# Measured on the recorded run: the lowest scoring correct pair is 0.882 and the
+# highest scoring title-decided misattribution is 0.659, so the band from 0.66
+# to 0.88 is empty and any threshold inside it gives the same answer. The two
+# misattributions that score 1.00 were caught by the author check, not by the
+# title. scripts/verify.sh re-runs the whole classification at 0.70, 0.82 and
+# 0.90 and asserts the counts barely move, which is the evidence that the
 # threshold is not carrying the result.
 TITLE_THRESHOLD = 0.82
 

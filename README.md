@@ -114,6 +114,11 @@ The invented count cannot move, since existence does not depend on a threshold. 
 misattributed count moves by one across a 20 point band. `verify.sh` asserts both of those
 properties, so a future change that makes the result threshold sensitive fails the build.
 
+The reason the band is flat is that the two populations barely touch. In this run the
+lowest scoring correct pair is 0.882 and the highest scoring title-decided misattribution
+is 0.659, so 0.66 to 0.88 is empty and 0.82 sits in the middle of the empty part. Two
+misattributions score 1.00 on the title and were caught by the author check instead.
+
 Of the 21 misattributions, 16 failed both the title and the author check, 4 failed only the
 title check, and 1 failed only the author check. Two signals, both contributing.
 
