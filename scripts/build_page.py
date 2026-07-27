@@ -28,7 +28,7 @@ OUT = ROOT / "docs" / "index.html"
 
 RUNS = [
     ("Gemini 3.1 Flash Lite", "results/gemini-3.1-flash-lite.json"),
-    ("gpt-oss 20B (local)", "results/ollama-gpt-oss-20b.json"),
+    ("Gemini 3 Flash", "results/gemini-3-flash.json"),
 ]
 
 # Rows chosen by hand from the scored output as the clearest illustration of
