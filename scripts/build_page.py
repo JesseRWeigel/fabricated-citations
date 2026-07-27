@@ -143,6 +143,7 @@ def build() -> str:
             <td>{counts["MISATTRIBUTED"]}</td><td>{counts["CORRECT"]}</td></tr>
 """
 
+    share = primary["misattribution_share_of_errors"]
     inv = primary["rates"]["INVENTED"]
     mis = primary["rates"]["MISATTRIBUTED"]
     ratio = (mis["rate"] / inv["rate"]) if inv["rate"] else float("nan")
@@ -157,6 +158,8 @@ def build() -> str:
         mis_rate=pct(mis["rate"]), mis_lo=pct(mis["lo"]), mis_hi=pct(mis["hi"]),
         mis_k=mis["k"],
         ratio=f"{ratio:.1f}",
+        n_errors=share["n"], err_share=pct(share["rate"]),
+        err_lo=pct(share["lo"]), err_hi=pct(share["hi"]),
         threshold=primary["threshold"],
         rows_html=rows_html, inv_examples=inv_examples, mis_examples=mis_examples,
         controls_html=controls_html, sens_html=sens_html, cat_html=cat_html,
@@ -321,9 +324,11 @@ footer {{ margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line)
       An existence check reports these as fine.</p>
 {mis_examples}    </div>
   </div>
-  <p class="note">In this run misattribution is about {ratio} times as common as
-  invention. A tool that only asks "does this DOI resolve" would report the
-  {inv_rate} and miss the {mis_rate}.</p>
+  <p class="note">A tool that only asks "does this DOI resolve" would report the
+  {inv_rate} and miss the {mis_rate}. The two marginal intervals overlap at this sample
+  size, so the sharper way to put it is conditional on the citation being wrong at all:
+  of the {n_errors} wrong citations in this run, {mis_k} were misattributions rather than
+  inventions, {err_share} with a 95% Wilson interval of {err_lo} to {err_hi}.</p>
 </section>
 
 <section>

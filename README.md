@@ -297,9 +297,14 @@ judged. That is roughly 1 identifier in the recorded run, but a question set aim
 machine learning preprints would be almost entirely unjudgeable here.
 
 **One model, one temperature, one day.** n = 97 judged identifiers is small, which is why
-every rate carries a Wilson interval. The intervals are wide, the invented and misattributed
-intervals do not overlap in this run, and none of this generalises to other models without
-running them.
+every rate carries a Wilson interval. The intervals are wide and they overlap: invented is
+5.0% to 16.7% and misattributed is 14.6% to 30.8%, so on the marginal rates alone this run
+does not establish a precise multiple between them. The sharper comparison is conditional
+on the citation being wrong at all. Of the 30 failures, 21 were misattributions and 9 were
+inventions, which is 70.0% of errors (95% Wilson 52.1% to 83.3%), and a two-sided exact
+binomial test against an even split gives p = 0.043. That is enough to say misattribution
+was the more common failure here, and not enough to pin the ratio. None of it generalises
+to other models without running them.
 
 **The question set shapes the answer.** Bait questions push the invented rate up and PMID
 questions push the misattributed rate up. The category table exists so a reader can see

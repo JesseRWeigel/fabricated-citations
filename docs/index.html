@@ -200,9 +200,11 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
       </article>
     </div>
   </div>
-  <p class="note">In this run misattribution is about 2.3 times as common as
-  invention. A tool that only asks "does this DOI resolve" would report the
-  9.3% and miss the 21.6%.</p>
+  <p class="note">A tool that only asks "does this DOI resolve" would report the
+  9.3% and miss the 21.6%. The two marginal intervals overlap at this sample
+  size, so the sharper way to put it is conditional on the citation being wrong at all:
+  of the 30 wrong citations in this run, 21 were misattributions rather than
+  inventions, 70.0% with a 95% Wilson interval of 52.1% to 83.3%.</p>
 </section>
 
 <section>

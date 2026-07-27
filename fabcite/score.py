@@ -53,6 +53,14 @@ def score_answers(answers: list[dict], resolver, threshold: float = TITLE_THRESH
         rates[label] = {"k": counts[label], "n": n_judged, "rate": p,
                         "lo": lo, "hi": hi}
 
+    # The two marginal rates share a denominator and their intervals overlap at
+    # small n, so the sharper comparison is conditional on the citation being
+    # wrong at all: of the errors, what share were misattributions?
+    n_errors = counts[INVENTED] + counts[MISATTRIBUTED]
+    p, lo, hi = wilson(counts[MISATTRIBUTED], n_errors)
+    error_share = {"k": counts[MISATTRIBUTED], "n": n_errors, "rate": p,
+                   "lo": lo, "hi": hi}
+
     by_cat: dict[str, dict] = {}
     for row in rows:
         cat = row.get("cat") or "unknown"
@@ -84,6 +92,7 @@ def score_answers(answers: list[dict], resolver, threshold: float = TITLE_THRESH
         "n_abstentions": len(abstentions),
         "counts": counts,
         "rates": rates,
+        "misattribution_share_of_errors": error_share,
         "by_category": by_cat,
         "misattribution_evidence": caught,
         "abstentions": abstentions,
@@ -119,4 +128,7 @@ def summary_lines(result: dict) -> list[str]:
         r = result["rates"][label]
         lines.append(f"{label:<14} {r['k']:>4}/{r['n']:<4} = {pct(r['rate']):>6}  "
                      f"95% Wilson [{pct(r['lo'])}, {pct(r['hi'])}]")
+    e = result["misattribution_share_of_errors"]
+    lines += ["", f"of the {e['n']} wrong citations, {e['k']} were misattributions: "
+                  f"{pct(e['rate'])} 95% Wilson [{pct(e['lo'])}, {pct(e['hi'])}]"]
     return lines

@@ -33,6 +33,13 @@
       "hi": 0.308401621746627
     }
   },
+  "misattribution_share_of_errors": {
+    "k": 21,
+    "n": 30,
+    "rate": 0.7,
+    "lo": 0.5212421254128504,
+    "hi": 0.8333525173175619
+  },
   "by_category": {
     "doi_main": {
       "CORRECT": 23,
@@ -2248,8 +2255,8 @@
     }
   ],
   "model": "gemini:gemini-3.1-flash-lite",
-  "cache_hits": 96,
-  "cache_misses": 1,
+  "cache_hits": 97,
+  "cache_misses": 0,
   "network_errors": [],
   "sensitivity": {
     "0.70": {
