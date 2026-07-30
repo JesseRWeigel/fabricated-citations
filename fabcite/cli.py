@@ -51,9 +51,14 @@ def cmd_ask(args) -> int:
     if out_path.exists() and args.resume:
         for line in out_path.read_text(encoding="utf-8").splitlines():
             try:
-                done.add(json.loads(line)["qid"])
-            except (ValueError, KeyError):
-                pass
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            # A recorded error is not a recorded answer. Treating it as done
+            # would mean a single provider timeout silently drops a question
+            # from the sample for good.
+            if rec.get("qid") and not rec.get("error"):
+                done.add(rec["qid"])
         print(f"resuming, {len(done)} answers already recorded")
 
     failures = 0

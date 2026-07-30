@@ -1,1 +1,22 @@
   [26/120] Q026 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [44/120] Q044 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [80/120] Q080 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [82/120] Q082 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [86/120] Q086 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [90/120] Q090 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [93/120] Q093 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [94/120] Q094 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [100/120] Q100 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [101/120] Q101 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+  [102/120] Q102 ERROR https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent: The read operation timed out
+too many model errors, stopping
+  [10/120] Q010
+  [20/120] Q020
+  [30/120] Q030
+  [40/120] Q040
+  [50/120] Q050
+  [60/120] Q060
+  [70/120] Q070
+  [80/120] Q080
+  [90/120] Q090
+  [100/120] Q100
