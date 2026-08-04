@@ -2,7 +2,7 @@
 
 Citation fabrication rate: invented versus misattributed identifiers in LLM citations.
 
-Catalog task `EVAL-028`. Part of [thousand](https://github.com/JesseRWeigel/722-things-to-build).
+Catalog task `EVAL-028`. Part of [722 things to build](https://github.com/JesseRWeigel/722-things-to-build).
 
 ## Why the split matters
 
