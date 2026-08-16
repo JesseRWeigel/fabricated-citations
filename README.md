@@ -2,6 +2,8 @@
 
 Citation fabrication rate: invented versus misattributed identifiers in LLM citations.
 
+**[The measured rates for both failure modes →](https://jesserweigel.github.io/fabricated-citations/)**
+
 Catalog task `EVAL-028`. Part of [722 things to build](https://github.com/JesseRWeigel/722-things-to-build).
 
 ## Why the split matters
